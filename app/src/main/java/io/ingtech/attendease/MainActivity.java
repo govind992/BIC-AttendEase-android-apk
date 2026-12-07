@@ -5,10 +5,9 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.*;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
+import android.app.Activity;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Activity {
     private static final String URL = "https://myattendance.ingtech.io/";
     private WebView web;
 
@@ -16,7 +15,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(b);
         web = new WebView(this);
         setContentView(web);
-        ActivityCompat.requestPermissions(this, new String[]{
+        requestPermissions(new String[]{
             Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.CAMERA}, 1);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
